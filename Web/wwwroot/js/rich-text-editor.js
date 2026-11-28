@@ -42,7 +42,7 @@ $(document).ready(function() {
         $editor.focus();
         
         if (command === 'createLink') {
-            const url = prompt('Enter URL:');
+            const url = prompt(window.localization?.enterUrl || 'Enter URL:');
             if (url) {
                 document.execCommand('createLink', false, url);
             }

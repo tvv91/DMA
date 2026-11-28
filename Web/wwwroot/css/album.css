@@ -401,7 +401,7 @@
     top: 0;
     z-index: 2;
     display: grid;
-    grid-template-columns: 0.8fr 0.6fr 0.7fr 0.7fr 1fr 1.5fr 1.5fr 1.5fr 1.5fr 1.2fr;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 0.6fr) minmax(0, 0.7fr) minmax(0, 0.7fr) minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1.5fr) minmax(0, 1.5fr) minmax(0, 1.5fr) minmax(0, 1.2fr);
     background-color: #f7f7f7;
     font-weight: 600;
     padding: 10px 16px;
@@ -417,6 +417,13 @@
     border-radius: 4px;
     margin: -4px;
     padding: 4px;
+}
+
+.release-table .table-header .sortable-header span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .release-table .table-header .sortable-header:hover {
@@ -453,7 +460,7 @@
 
 .table-row {
     display: grid;
-    grid-template-columns: 0.8fr 0.6fr 0.7fr 0.7fr 1fr 1.5fr 1.5fr 1.5fr 1.5fr 1.2fr;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 0.6fr) minmax(0, 0.7fr) minmax(0, 0.7fr) minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1.5fr) minmax(0, 1.5fr) minmax(0, 1.5fr) minmax(0, 1.2fr);
     padding: 10px 16px;
     border-bottom: 1px solid #eee;
     background-color: #fff;
@@ -461,6 +468,10 @@
     opacity: 0;
     transform: translateY(10px);
     transition: all 0.3s ease;
+}
+
+.table-row .col {
+    min-width: 0;
 }
 
 .table-row:hover {

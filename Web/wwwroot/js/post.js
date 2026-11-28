@@ -471,7 +471,9 @@ function initViewPostPage() {
 }
 function formatDate(dateString, isManualSave) {
     const date = new Date(dateString);
-    const message = isManualSave ? "Saved" : "Automatically saved";
+    const message = isManualSave
+        ? (postLocalization.saved || "Saved")
+        : (postLocalization.automaticallySaved || "Automatically saved");
     return `${message}: ${date.toLocaleDateString()}, ${date.toLocaleTimeString()}`;
 }
 

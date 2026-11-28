@@ -342,6 +342,9 @@
   <data name="Sampling" xml:space="preserve">
     <value>Sampling</value>
   </data>
+  <data name="SamplingShort" xml:space="preserve">
+    <value>Sampling</value>
+  </data>
   <data name="SourceFormat" xml:space="preserve">
     <value>Source format</value>
   </data>
@@ -351,6 +354,9 @@
   <data name="Year" xml:space="preserve">
     <value>Year</value>
   </data>
+  <data name="Reissue" xml:space="preserve">
+    <value>Reissue</value>
+  </data>
   <data name="Country" xml:space="preserve">
     <value>Country</value>
   </data>
@@ -359,6 +365,9 @@
   </data>
   <data name="Source" xml:space="preserve">
     <value>Source</value>
+  </data>
+  <data name="Format" xml:space="preserve">
+    <value>Format</value>
   </data>
   <data name="Discogs" xml:space="preserve">
     <value>Discogs</value>
@@ -479,6 +488,42 @@
   </data>
   <data name="StartWriting" xml:space="preserve">
     <value>Start writing your post content here...</value>
+  </data>
+  <data name="Bold" xml:space="preserve">
+    <value>Bold</value>
+  </data>
+  <data name="Italic" xml:space="preserve">
+    <value>Italic</value>
+  </data>
+  <data name="Underline" xml:space="preserve">
+    <value>Underline</value>
+  </data>
+  <data name="Heading" xml:space="preserve">
+    <value>Heading</value>
+  </data>
+  <data name="Subheading" xml:space="preserve">
+    <value>Subheading</value>
+  </data>
+  <data name="BulletList" xml:space="preserve">
+    <value>Bullet list</value>
+  </data>
+  <data name="NumberedList" xml:space="preserve">
+    <value>Numbered list</value>
+  </data>
+  <data name="InsertLink" xml:space="preserve">
+    <value>Insert link</value>
+  </data>
+  <data name="RemoveFormatting" xml:space="preserve">
+    <value>Remove formatting</value>
+  </data>
+  <data name="EnterUrl" xml:space="preserve">
+    <value>Enter URL:</value>
+  </data>
+  <data name="Saved" xml:space="preserve">
+    <value>Saved</value>
+  </data>
+  <data name="AutomaticallySaved" xml:space="preserve">
+    <value>Automatically saved</value>
   </data>
   <data name="Created" xml:space="preserve">
     <value>Created</value>

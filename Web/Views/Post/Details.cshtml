@@ -1,5 +1,8 @@
 @model PostViewModel
 @inject Web.Infrastructure.Security.HtmlContentSanitizer HtmlContentSanitizer
+@using Microsoft.Extensions.Localization
+@using Web
+@inject IStringLocalizer<SharedResource> Localizer
 @using Web.Authorization
 @Html.AntiForgeryToken()
 
@@ -19,16 +22,16 @@
     <div class="post-details-container">
         <div class="post-details-header">
             <a class="btn btn-back" asp-action="index" asp-controller="post">
-                <i class="fa fa-arrow-left"></i> Back
+                <i class="fa fa-arrow-left"></i> @Localizer["Back"]
             </a>
             @if (User.IsInRole(RoleNames.Admin))
             {
             <div class="post-details-actions">
                 <a class="btn btn-edit" asp-action="edit" asp-controller="post" asp-route-id="@Model.Id">
-                    <i class="fa fa-edit"></i> Edit
+                    <i class="fa fa-edit"></i> @Localizer["Edit"]
                 </a>
                 <button class="btn btn-remove" data-bs-toggle="modal" data-bs-target="#removemodal">
-                    <i class="fa fa-trash"></i> Remove
+                    <i class="fa fa-trash"></i> @Localizer["Remove"]
                 </button>
             </div>
             }
@@ -41,13 +44,13 @@
                 <div class="post-details-meta">
                     <span class="post-meta-item">
                         <i class="fa fa-calendar"></i>
-                        <span>Created: <strong>@Model.CreatedDate</strong></span>
+                        <span>@Localizer["Created"]: <strong>@Model.CreatedDate</strong></span>
                     </span>
                     @if (Model.UpdatedTime != null)
                     {
                         <span class="post-meta-item">
                             <i class="fa fa-clock"></i>
-                            <span>Updated: <strong>@Model.UpdatedTime</strong></span>
+                            <span>@Localizer["Updated"]: <strong>@Model.UpdatedTime</strong></span>
                         </span>
                     }
                 </div>
@@ -65,23 +68,21 @@
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">Remove post?</h5>
+                    <h5 class="modal-title">@Localizer["RemovePost"]</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body">
-                    This action <b>cannot be undone</b>. Are you sure you want to remove the post?
+                    @Localizer["CannotBeUndone"]
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                    <button type="button" class="btn btn-danger" onclick="onRemove(@Model.Id)">Remove</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Cancel"]</button>
+                    <button type="button" class="btn btn-danger" onclick="onRemove(@Model.Id)">@Localizer["Remove"]</button>
                 </div>
             </div>
         </div>
     </div>
     }
 
-    @section Scripts {
-        <script src="~/js/post.js"></script>
-    }
+    <script src="~/js/post.js"></script>
 </body>
 

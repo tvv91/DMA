@@ -342,6 +342,9 @@
   <data name="Sampling" xml:space="preserve">
     <value>Частота дискретизации</value>
   </data>
+  <data name="SamplingShort" xml:space="preserve">
+    <value>Частота</value>
+  </data>
   <data name="SourceFormat" xml:space="preserve">
     <value>Исходный формат</value>
   </data>
@@ -351,6 +354,9 @@
   <data name="Year" xml:space="preserve">
     <value>Год</value>
   </data>
+  <data name="Reissue" xml:space="preserve">
+    <value>Переиздание</value>
+  </data>
   <data name="Country" xml:space="preserve">
     <value>Страна</value>
   </data>
@@ -359,6 +365,9 @@
   </data>
   <data name="Source" xml:space="preserve">
     <value>Источник</value>
+  </data>
+  <data name="Format" xml:space="preserve">
+    <value>Формат</value>
   </data>
   <data name="Discogs" xml:space="preserve">
     <value>Discogs</value>
@@ -479,6 +488,42 @@
   </data>
   <data name="StartWriting" xml:space="preserve">
     <value>Начните писать содержимое публикации...</value>
+  </data>
+  <data name="Bold" xml:space="preserve">
+    <value>Жирный</value>
+  </data>
+  <data name="Italic" xml:space="preserve">
+    <value>Курсив</value>
+  </data>
+  <data name="Underline" xml:space="preserve">
+    <value>Подчёркнутый</value>
+  </data>
+  <data name="Heading" xml:space="preserve">
+    <value>Заголовок</value>
+  </data>
+  <data name="Subheading" xml:space="preserve">
+    <value>Подзаголовок</value>
+  </data>
+  <data name="BulletList" xml:space="preserve">
+    <value>Маркированный список</value>
+  </data>
+  <data name="NumberedList" xml:space="preserve">
+    <value>Нумерованный список</value>
+  </data>
+  <data name="InsertLink" xml:space="preserve">
+    <value>Вставить ссылку</value>
+  </data>
+  <data name="RemoveFormatting" xml:space="preserve">
+    <value>Удалить форматирование</value>
+  </data>
+  <data name="EnterUrl" xml:space="preserve">
+    <value>Введите URL:</value>
+  </data>
+  <data name="Saved" xml:space="preserve">
+    <value>Сохранено</value>
+  </data>
+  <data name="AutomaticallySaved" xml:space="preserve">
+    <value>Сохранено автоматически</value>
   </data>
   <data name="Created" xml:space="preserve">
     <value>Создано</value>

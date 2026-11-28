@@ -59,6 +59,30 @@
                     : $("#menu a[href='" + window.location.pathname + "']").css("font-weight", "bold");
             });
         </script>
+        <script>
+            window.localization = @Html.Raw(JsonSerializer.Serialize(new
+            {
+                errorLoadingPosts = Localizer["ErrorLoadingPosts"].Value,
+                refreshPageToTryAgain = Localizer["RefreshPageToTryAgain"].Value,
+                connectionError = Localizer["ConnectionError"].Value,
+                unableToConnect = Localizer["UnableToConnect"].Value,
+                noPostsFound = Localizer["NoPostsFound"].Value,
+                adjustFilters = Localizer["AdjustFilters"].Value,
+                noPostsAvailable = Localizer["NoPostsAvailable"].Value,
+                noDataAvailable = Localizer["NoDataAvailable"].Value,
+                unknownDate = Localizer["UnknownDate"].Value,
+                uncategorized = Localizer["Uncategorized"].Value,
+                enterUrl = Localizer["EnterUrl"].Value,
+                saved = Localizer["Saved"].Value,
+                automaticallySaved = Localizer["AutomaticallySaved"].Value,
+                categories = new
+                {
+                    developing = Localizer["CategoryDeveloping"].Value,
+                    other = Localizer["CategoryOther"].Value,
+                    releases = Localizer["CategoryReleases"].Value
+                }
+            }));
+        </script>
     </head>
     <body>
     @{
@@ -138,26 +162,6 @@
             <script src="/js/login.js"></script>
         }
     <script>
-        window.localization = @Html.Raw(JsonSerializer.Serialize(new
-        {
-            errorLoadingPosts = Localizer["ErrorLoadingPosts"].Value,
-            refreshPageToTryAgain = Localizer["RefreshPageToTryAgain"].Value,
-            connectionError = Localizer["ConnectionError"].Value,
-            unableToConnect = Localizer["UnableToConnect"].Value,
-            noPostsFound = Localizer["NoPostsFound"].Value,
-            adjustFilters = Localizer["AdjustFilters"].Value,
-            noPostsAvailable = Localizer["NoPostsAvailable"].Value,
-            noDataAvailable = Localizer["NoDataAvailable"].Value,
-            unknownDate = Localizer["UnknownDate"].Value,
-            uncategorized = Localizer["Uncategorized"].Value,
-            categories = new
-            {
-                developing = Localizer["CategoryDeveloping"].Value,
-                other = Localizer["CategoryOther"].Value,
-                releases = Localizer["CategoryReleases"].Value
-            }
-        }));
-
         const pageLoadingOverlay = document.getElementById('page-loading-overlay');
 
         function hidePageLoadingOverlay() {

@@ -1,4 +1,7 @@
 @model PostViewModel
+@using Microsoft.Extensions.Localization
+@using Web
+@inject IStringLocalizer<SharedResource> Localizer
 
 <div data-page="new-post" class="post-editor-page">
     <form method="post" asp-action="@(Model.Id > 0 ? "update" : "create")">
@@ -9,13 +12,13 @@
                 @if (Model.Id > 0)
                 {
                     <a class="btn btn-back" asp-action="GetById" asp-controller="post" asp-route-id="@Model.Id">
-                        <i class="fa fa-arrow-left"></i> Back
+                        <i class="fa fa-arrow-left"></i> @Localizer["Back"]
                     </a>
                 }
                 else
                 {
                     <a class="btn btn-back" asp-action="Index" asp-controller="post">
-                        <i class="fa fa-arrow-left"></i> Back
+                        <i class="fa fa-arrow-left"></i> @Localizer["Back"]
                     </a>
                 }
                 <div class="post-details-actions">
@@ -24,7 +27,7 @@
                             type="button"
                             data-bs-toggle="modal"
                             data-bs-target="#previewModal">
-                        <i class="fa fa-eye"></i> Preview
+                        <i class="fa fa-eye"></i> @Localizer["Preview"]
                     </button>
                     <button id="savebutton"
                             class="btn btn-save-draft"
@@ -35,14 +38,14 @@
                               role="status"
                               aria-hidden="true"
                               hidden></span>
-                        <i class="fa fa-save"></i> <span id="saveButtonText">@(Model.Id == null || Model.IsDraft ? "Save (Draft)" : "Save")</span>
+                        <i class="fa fa-save"></i> <span id="saveButtonText">@(Model.Id == null || Model.IsDraft ? Localizer["SaveDraft"] : Localizer["Save"])</span>
                     </button>
                     @if (Model.Id == null || Model.IsDraft)
                     {
                         <button id="publishbutton"
                                 class="btn btn-publish"
                                 type="submit">
-                            <i class="fa fa-paper-plane"></i> Publish
+                            <i class="fa fa-paper-plane"></i> @Localizer["Publish"]
                         </button>
                     }
                 </div>
@@ -56,22 +59,22 @@
                         <input id="title"
                                type="text"
                                class="form-control post-title-input"
-                               placeholder="Enter post title..."
+                               placeholder="@Localizer["EnterPostTitle"]"
                                asp-for="Title">
 
                         <input id="description"
                                type="text"
                                class="form-control post-description-input"
-                               placeholder="Enter a brief description..."
+                               placeholder="@Localizer["EnterDescription"]"
                                asp-for="Description">
 
                         <select id="category"
                                 class="form-select post-category-select"
                                 asp-for="Category">
-                            <option selected value="">Select Category</option>
-                            <option value="Developing">Developing</option>
-                            <option value="Releases">Releases</option>
-                            <option value="Other">Other</option>
+                            <option selected value="">@Localizer["SelectCategory"]</option>
+                            <option value="Developing">@Localizer["Developing"]</option>
+                            <option value="Releases">@Localizer["Releases"]</option>
+                            <option value="Other">@Localizer["Other"]</option>
                         </select>
                     </div>
                     <p class="post-details-meta mb-0 mt-3">
@@ -82,41 +85,41 @@
                 <div class="post-details-content post-editor-rich-content">
                     <div class="rich-text-editor-wrapper">
                         <div class="rich-text-toolbar">
-                            <button type="button" class="toolbar-btn" data-command="bold" title="Bold">
+                            <button type="button" class="toolbar-btn" data-command="bold" title="@Localizer["Bold"]">
                                 <i class="fa fa-bold"></i>
                             </button>
-                            <button type="button" class="toolbar-btn" data-command="italic" title="Italic">
+                            <button type="button" class="toolbar-btn" data-command="italic" title="@Localizer["Italic"]">
                                 <i class="fa fa-italic"></i>
                             </button>
-                            <button type="button" class="toolbar-btn" data-command="underline" title="Underline">
+                            <button type="button" class="toolbar-btn" data-command="underline" title="@Localizer["Underline"]">
                                 <i class="fa fa-underline"></i>
                             </button>
                             <div class="toolbar-separator"></div>
-                            <button type="button" class="toolbar-btn" data-command="formatBlock" data-value="h2" title="Heading">
+                            <button type="button" class="toolbar-btn" data-command="formatBlock" data-value="h2" title="@Localizer["Heading"]">
                                 <i class="fa fa-heading"></i>
                             </button>
-                            <button type="button" class="toolbar-btn" data-command="formatBlock" data-value="h3" title="Subheading">
+                            <button type="button" class="toolbar-btn" data-command="formatBlock" data-value="h3" title="@Localizer["Subheading"]">
                                 <i class="fa fa-heading" style="font-size: 0.8em;"></i>
                             </button>
                             <div class="toolbar-separator"></div>
-                            <button type="button" class="toolbar-btn" data-command="insertUnorderedList" title="Bullet List">
+                            <button type="button" class="toolbar-btn" data-command="insertUnorderedList" title="@Localizer["BulletList"]">
                                 <i class="fa fa-list-ul"></i>
                             </button>
-                            <button type="button" class="toolbar-btn" data-command="insertOrderedList" title="Numbered List">
+                            <button type="button" class="toolbar-btn" data-command="insertOrderedList" title="@Localizer["NumberedList"]">
                                 <i class="fa fa-list-ol"></i>
                             </button>
                             <div class="toolbar-separator"></div>
-                            <button type="button" class="toolbar-btn" data-command="createLink" title="Insert Link">
+                            <button type="button" class="toolbar-btn" data-command="createLink" title="@Localizer["InsertLink"]">
                                 <i class="fa fa-link"></i>
                             </button>
-                            <button type="button" class="toolbar-btn" data-command="removeFormat" title="Remove Formatting">
+                            <button type="button" class="toolbar-btn" data-command="removeFormat" title="@Localizer["RemoveFormatting"]">
                                 <i class="fa fa-remove-format"></i>
                             </button>
                         </div>
                         <div id="content-editor"
                              class="rich-text-editor"
                              contenteditable="true"
-                             data-placeholder="Start writing your post content here..."></div>
+                             data-placeholder="@Localizer["StartWriting"]"></div>
                         <textarea id="content"
                                   class="d-none"
                                   asp-for="Content"></textarea>
@@ -134,7 +137,7 @@
         <div class="modal-dialog modal-xl" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">Post Preview</h5>
+                    <h5 class="modal-title">@Localizer["PostPreview"]</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body post-preview-content"></div>

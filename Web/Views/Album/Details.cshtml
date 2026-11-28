@@ -208,34 +208,34 @@
     <div class="release-table">
         <div class="table-header">
             <div class="col col-vinyl sortable-header" data-sort-key="vinyl" role="columnheader" tabindex="0" aria-sort="none">
-                <span>Vinyl state</span><i class="fa-solid fa-sort sort-icon" aria-hidden="true"></i>
+                <span>@Localizer["VinylState"]</span><i class="fa-solid fa-sort sort-icon" aria-hidden="true"></i>
             </div>
             <div class="col col-bitness sortable-header" data-sort-key="bitness" role="columnheader" tabindex="0" aria-sort="none">
-                <span>Bitness</span><i class="fa-solid fa-sort sort-icon" aria-hidden="true"></i>
+                <span>@Localizer["Bitness"]</span><i class="fa-solid fa-sort sort-icon" aria-hidden="true"></i>
             </div>
             <div class="col col-sampling sortable-header" data-sort-key="sampling" role="columnheader" tabindex="0" aria-sort="none">
-                <span>Sampling</span><i class="fa-solid fa-sort sort-icon" aria-hidden="true"></i>
+                <span>@Localizer["SamplingShort"]</span><i class="fa-solid fa-sort sort-icon" aria-hidden="true"></i>
             </div>
             <div class="col col-format sortable-header" data-sort-key="format" role="columnheader" tabindex="0" aria-sort="none">
-                <span>Format</span><i class="fa-solid fa-sort sort-icon" aria-hidden="true"></i>
+                <span>@Localizer["Format"]</span><i class="fa-solid fa-sort sort-icon" aria-hidden="true"></i>
             </div>
             <div class="col col-source sortable-header" data-sort-key="source" role="columnheader" tabindex="0" aria-sort="none">
-                <span>Source</span><i class="fa-solid fa-sort sort-icon" aria-hidden="true"></i>
+                <span>@Localizer["Source"]</span><i class="fa-solid fa-sort sort-icon" aria-hidden="true"></i>
             </div>
             <div class="col col-player sortable-header" data-sort-key="player" role="columnheader" tabindex="0" aria-sort="none">
-                <span>Player</span><i class="fa-solid fa-sort sort-icon" aria-hidden="true"></i>
+                <span>@Localizer["Player"]</span><i class="fa-solid fa-sort sort-icon" aria-hidden="true"></i>
             </div>
             <div class="col col-cartridge sortable-header" data-sort-key="cartridge" role="columnheader" tabindex="0" aria-sort="none">
-                <span>Cartridge</span><i class="fa-solid fa-sort sort-icon" aria-hidden="true"></i>
+                <span>@Localizer["Cartridge"]</span><i class="fa-solid fa-sort sort-icon" aria-hidden="true"></i>
             </div>
             <div class="col col-amplifier sortable-header" data-sort-key="amplifier" role="columnheader" tabindex="0" aria-sort="none">
-                <span>Amplifier</span><i class="fa-solid fa-sort sort-icon" aria-hidden="true"></i>
+                <span>@Localizer["Amplifier"]</span><i class="fa-solid fa-sort sort-icon" aria-hidden="true"></i>
             </div>
             <div class="col col-adc sortable-header" data-sort-key="adc" role="columnheader" tabindex="0" aria-sort="none">
-                <span>ADC</span><i class="fa-solid fa-sort sort-icon" aria-hidden="true"></i>
+                <span>@Localizer["ADC"]</span><i class="fa-solid fa-sort sort-icon" aria-hidden="true"></i>
             </div>
             <div class="col col-wire sortable-header" data-sort-key="wire" role="columnheader" tabindex="0" aria-sort="none">
-                <span>Wire</span><i class="fa-solid fa-sort sort-icon" aria-hidden="true"></i>
+                <span>@Localizer["Wire"]</span><i class="fa-solid fa-sort sort-icon" aria-hidden="true"></i>
     </div>
         </div>
         <div class="table-body" id="releaseTableBody">
@@ -589,16 +589,16 @@
             values.push(`<td>${value}</td>`);
         }
 
-        addCell("Year", item.Year?.Value);
-        addCell("Reissue", item.Reissue?.Value);
-        addCell("Size", item.Size ? `${item.Size} GB` : null);
+        addCell(@Html.Raw(JsonSerializer.Serialize(Localizer["Year"].Value)), item.Year?.Value);
+        addCell(@Html.Raw(JsonSerializer.Serialize(Localizer["Reissue"].Value)), item.Reissue?.Value);
+        addCell(@Html.Raw(JsonSerializer.Serialize(Localizer["Size"].Value)), item.Size ? `${item.Size} GB` : null);
         addCell("First press", item.IsFirstPress ? "Yes" : null);
-        addCell("Label", item.Label?.Name);
-        addCell("Country", item.Country?.Name);
-        addCell("Storage", item.Storage?.Name);
-        addCell("Source", item.Source ? `<a href="${item.Source}" target="_blank">LINK</a>` : null);
-        addCell("Discogs", item.Discogs ? `<a href="${item.Discogs}" target="_blank">LINK</a>` : null);
-        addCell("Added", item.AddedDate ? new Date(item.AddedDate).toLocaleDateString() : null);
+        addCell(@Html.Raw(JsonSerializer.Serialize(Localizer["Label"].Value)), item.Label?.Name);
+        addCell(@Html.Raw(JsonSerializer.Serialize(Localizer["Country"].Value)), item.Country?.Name);
+        addCell(@Html.Raw(JsonSerializer.Serialize(Localizer["Storage"].Value)), item.Storage?.Name);
+        addCell(@Html.Raw(JsonSerializer.Serialize(Localizer["Source"].Value)), item.Source ? `<a href="${item.Source}" target="_blank">LINK</a>` : null);
+        addCell(@Html.Raw(JsonSerializer.Serialize(Localizer["Discogs"].Value)), item.Discogs ? `<a href="${item.Discogs}" target="_blank">LINK</a>` : null);
+        addCell(@Html.Raw(JsonSerializer.Serialize(Localizer["Added"].Value)), item.AddedDate ? new Date(item.AddedDate).toLocaleDateString() : null);
         addCell("Updated", item.UpdateDate ? new Date(item.UpdateDate).toLocaleDateString() : null);
 
         $('#releaseinfo').html(`

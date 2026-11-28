@@ -148,13 +148,57 @@ function renderPosts(posts, totalPages) {
 
     // Render pagination
     if (totalPages > 1) {
-        for (let i = 1; i <= totalPages; i++) {
-            $pagination.append(`<li class="page-item"><a id="${i}" class="page-link" href="#">${i}</a></li>`);
-        }
-
         const currentPage = getCurrentPage();
-        $(`#pagination a[id='${currentPage}']`).parent().addClass("active");
+        const pages = getPaginationPages(currentPage, totalPages);
+
+        pages.forEach(page => {
+            if (page === "ellipsis") {
+                $pagination.append('<li class="page-item disabled"><span class="page-link">...</span></li>');
+                return;
+            }
+
+            const activeClass = page === currentPage ? " active" : "";
+            $pagination.append(`<li class="page-item${activeClass}"><a id="${page}" class="page-link" href="#">${page}</a></li>`);
+        });
     }
+}
+
+function getPaginationPages(currentPage, totalPages) {
+    const maxNumericPages = 10;
+    if (totalPages <= maxNumericPages) {
+        return Array.from({ length: totalPages }, (_, index) => index + 1);
+    }
+
+    const pages = new Set([1, totalPages]);
+    const pagesAroundCurrent = 2;
+
+    for (let page = currentPage - pagesAroundCurrent; page <= currentPage + pagesAroundCurrent; page++) {
+        if (page > 1 && page < totalPages) {
+            pages.add(page);
+        }
+    }
+
+    if (currentPage <= 5) {
+        for (let page = 2; page <= 8; page++) {
+            pages.add(page);
+        }
+    } else if (currentPage >= totalPages - 4) {
+        for (let page = totalPages - 7; page < totalPages; page++) {
+            pages.add(page);
+        }
+    }
+
+    const sortedPages = [...pages].sort((a, b) => a - b);
+    const result = [];
+
+    sortedPages.forEach((page, index) => {
+        if (index > 0 && page - sortedPages[index - 1] > 1) {
+            result.push("ellipsis");
+        }
+        result.push(page);
+    });
+
+    return result;
 }
 
 function escapeHtml(text) {

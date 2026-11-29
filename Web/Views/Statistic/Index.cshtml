@@ -1,26 +1,29 @@
 @model StatisticViewModel;
 @using static System.Math;
+@using Microsoft.Extensions.Localization
+@using Web
+@inject IStringLocalizer<SharedResource> Localizer
 
 <div class="statistics-page">
     <div class="statistics-header">
-        <h2 class="statistics-title">Statistics</h2>
+        <h2 class="statistics-title">@Localizer["Statistics"]</h2>
         <div class="statistics-update-info">
             <i class="fa-solid fa-clock"></i>
-            <span>Updated once per day. Last update: <strong>@Model.LastUpdate.ToString("yyyy-MM-dd HH:mm")</strong></span>
+            <span>@Localizer["UpdatedDaily"] <strong>@Model.LastUpdate.ToString("yyyy-MM-dd HH:mm")</strong></span>
         </div>
     </div>
     <div class="statistics-overview">
         <div class="stat-card">
             <div class="stat-card-label">
                 <i class="fa-solid fa-compact-disc" aria-hidden="true"></i>
-                <span>Albums</span>
+                <span>@Localizer["Albums"]</span>
             </div>
             <div class="stat-card-value">@Model.TotalAlbums</div>
         </div>
         <div class="stat-card">
             <div class="stat-card-label">
                 <i class="fa-solid fa-database" aria-hidden="true"></i>
-                <span>Size</span>
+                <span>@Localizer["Size"]</span>
             </div>
             <div class="stat-card-value">
                 @if (Model.TotalSize >= 1000)
@@ -36,28 +39,28 @@
         <div class="stat-card">
             <div class="stat-card-label">
                 <i class="fa-solid fa-hard-drive" aria-hidden="true"></i>
-                <span>Storages</span>
+                <span>@Localizer["Storages"]</span>
             </div>
             <div class="stat-card-value">@Model.StorageCount</div>
         </div>
         <div class="stat-card">
             <div class="stat-card-label">
                 <i class="fa-solid fa-music" aria-hidden="true"></i>
-                <span>Releases</span>
+                <span>@Localizer["Releases"]</span>
             </div>
             <div class="stat-card-value">@Model.TotalReleases</div>
         </div>
         <div class="stat-card">
             <div class="stat-card-label">
                 <i class="fa-solid fa-microphone" aria-hidden="true"></i>
-                <span>Artists</span>
+                <span>@Localizer["Artists"]</span>
             </div>
             <div class="stat-card-value">@Model.TotalArtists</div>
         </div>
         <div class="stat-card">
             <div class="stat-card-label">
                 <i class="fa-solid fa-microchip" aria-hidden="true"></i>
-                <span>Equipments</span>
+                <span>@Localizer["Equipments"]</span>
             </div>
             <div class="stat-card-value">@Model.TotalEquipment</div>
         </div>
@@ -66,11 +69,11 @@
         <section class="statistics-section">
             <h3 class="section-title">
                 <i class="fa-solid fa-music"></i>
-                Music Information
+                @Localizer["MusicInformation"]
             </h3>
             <div class="statistics-grid">
                 <div class="statistics-card">
-                    <h4 class="statistics-card-title">Genres</h4>
+                    <h4 class="statistics-card-title">@Localizer["Genres"]</h4>
                     <div class="statistics-table-wrapper">
                         <table class="statistics-table">
                             @if (Model.Genre != null && Model.Genre.Any())
@@ -85,13 +88,13 @@
                             }
                             else
                             {
-                                <tr><td colspan="2" class="statistics-empty">No data available</td></tr>
+                                <tr><td colspan="2" class="statistics-empty">@Localizer["NoDataAvailable"]</td></tr>
                             }
                         </table>
                     </div>
                 </div>
                 <div class="statistics-card">
-                    <h4 class="statistics-card-title">Artists</h4>
+                    <h4 class="statistics-card-title">@Localizer["Artists"]</h4>
                     <div class="statistics-table-wrapper">
                         <table class="statistics-table">
                             @if (Model.Artist != null && Model.Artist.Any())
@@ -106,13 +109,13 @@
                             }
                             else
                             {
-                                <tr><td colspan="2" class="statistics-empty">No data available</td></tr>
+                                <tr><td colspan="2" class="statistics-empty">@Localizer["NoDataAvailable"]</td></tr>
                             }
                         </table>
                     </div>
                 </div>
                 <div class="statistics-card">
-                    <h4 class="statistics-card-title">Years</h4>
+                    <h4 class="statistics-card-title">@Localizer["Years"]</h4>
                     <div class="statistics-table-wrapper">
                         <table class="statistics-table">
                             @if (Model.Year != null && Model.Year.Any())
@@ -127,13 +130,13 @@
                             }
                             else
                             {
-                                <tr><td colspan="2" class="statistics-empty">No data available</td></tr>
+                                <tr><td colspan="2" class="statistics-empty">@Localizer["NoDataAvailable"]</td></tr>
                             }
                         </table>
                     </div>
                 </div>
                 <div class="statistics-card">
-                    <h4 class="statistics-card-title">Countries</h4>
+                    <h4 class="statistics-card-title">@Localizer["Countries"]</h4>
                     <div class="statistics-table-wrapper">
                         <table class="statistics-table">
                             @if (Model.Country != null && Model.Country.Any())
@@ -148,13 +151,13 @@
                             }
                             else
                             {
-                                <tr><td colspan="2" class="statistics-empty">No data available</td></tr>
+                                <tr><td colspan="2" class="statistics-empty">@Localizer["NoDataAvailable"]</td></tr>
                             }
                         </table>
                     </div>
                 </div>
                 <div class="statistics-card">
-                    <h4 class="statistics-card-title">Labels</h4>
+                    <h4 class="statistics-card-title">@Localizer["Labels"]</h4>
                     <div class="statistics-table-wrapper">
                         <table class="statistics-table">
                             @if (Model.Label != null && Model.Label.Any())
@@ -169,7 +172,7 @@
                             }
                             else
                             {
-                                <tr><td colspan="2" class="statistics-empty">No data available</td></tr>
+                                <tr><td colspan="2" class="statistics-empty">@Localizer["NoDataAvailable"]</td></tr>
                             }
                         </table>
                     </div>
@@ -179,11 +182,11 @@
         <section class="statistics-section">
             <h3 class="section-title">
                 <i class="fa-solid fa-file-audio"></i>
-                Format Information
+                @Localizer["FormatInformation"]
             </h3>
             <div class="statistics-grid">
                 <div class="statistics-card">
-                    <h4 class="statistics-card-title">Bitness</h4>
+                    <h4 class="statistics-card-title">@Localizer["Bitness"]</h4>
                     <div class="statistics-table-wrapper">
                         <table class="statistics-table">
                             @if (Model.Bitness != null && Model.Bitness.Any())
@@ -198,13 +201,13 @@
                             }
                             else
                             {
-                                <tr><td colspan="2" class="statistics-empty">No data available</td></tr>
+                                <tr><td colspan="2" class="statistics-empty">@Localizer["NoDataAvailable"]</td></tr>
                             }
                         </table>
                     </div>
                 </div>
                 <div class="statistics-card">
-                    <h4 class="statistics-card-title">Sampling</h4>
+                    <h4 class="statistics-card-title">@Localizer["SamplingShort"]</h4>
                     <div class="statistics-table-wrapper">
                         <table class="statistics-table">
                             @if (Model.Sampling != null && Model.Sampling.Any())
@@ -219,13 +222,13 @@
                             }
                             else
                             {
-                                <tr><td colspan="2" class="statistics-empty">No data available</td></tr>
+                                <tr><td colspan="2" class="statistics-empty">@Localizer["NoDataAvailable"]</td></tr>
                             }
                         </table>
                     </div>
                 </div>
                 <div class="statistics-card">
-                    <h4 class="statistics-card-title">Digital Format</h4>
+                    <h4 class="statistics-card-title">@Localizer["DigitalFormat"]</h4>
                     <div class="statistics-table-wrapper">
                         <table class="statistics-table">
                             @if (Model.DigitalFormat != null && Model.DigitalFormat.Any())
@@ -240,13 +243,13 @@
                             }
                             else
                             {
-                                <tr><td colspan="2" class="statistics-empty">No data available</td></tr>
+                                <tr><td colspan="2" class="statistics-empty">@Localizer["NoDataAvailable"]</td></tr>
                             }
                         </table>
                     </div>
                 </div>
                 <div class="statistics-card">
-                    <h4 class="statistics-card-title">Source Format</h4>
+                    <h4 class="statistics-card-title">@Localizer["SourceFormat"]</h4>
                     <div class="statistics-table-wrapper">
                         <table class="statistics-table">
                             @if (Model.SourceFormat != null && Model.SourceFormat.Any())
@@ -261,13 +264,13 @@
                             }
                             else
                             {
-                                <tr><td colspan="2" class="statistics-empty">No data available</td></tr>
+                                <tr><td colspan="2" class="statistics-empty">@Localizer["NoDataAvailable"]</td></tr>
                             }
                         </table>
                     </div>
                 </div>
                 <div class="statistics-card">
-                    <h4 class="statistics-card-title">Vinyl State</h4>
+                    <h4 class="statistics-card-title">@Localizer["VinylState"]</h4>
                     <div class="statistics-table-wrapper">
                         <table class="statistics-table">
                             @if (Model.VinylState != null && Model.VinylState.Any())
@@ -282,7 +285,7 @@
                             }
                             else
                             {
-                                <tr><td colspan="2" class="statistics-empty">No data available</td></tr>
+                                <tr><td colspan="2" class="statistics-empty">@Localizer["NoDataAvailable"]</td></tr>
                             }
                         </table>
                     </div>
@@ -292,11 +295,11 @@
         <section class="statistics-section">
             <h3 class="section-title">
                 <i class="fa-solid fa-sliders"></i>
-                Equipments
+                @Localizer["Equipments"]
             </h3>
             <div class="statistics-grid">
                 <div class="statistics-card">
-                    <h4 class="statistics-card-title">ADC</h4>
+                    <h4 class="statistics-card-title">@Localizer["ADC"]</h4>
                     <div class="statistics-table-wrapper">
                         <table class="statistics-table">
                             @if (Model.Adc != null && Model.Adc.Any())
@@ -311,13 +314,13 @@
                             }
                             else
                             {
-                                <tr><td colspan="2" class="statistics-empty">No data available</td></tr>
+                                <tr><td colspan="2" class="statistics-empty">@Localizer["NoDataAvailable"]</td></tr>
                             }
                         </table>
                     </div>
                 </div>
                 <div class="statistics-card">
-                    <h4 class="statistics-card-title">Amplifier</h4>
+                    <h4 class="statistics-card-title">@Localizer["Amplifier"]</h4>
                     <div class="statistics-table-wrapper">
                         <table class="statistics-table">
                             @if (Model.Amplifier != null && Model.Amplifier.Any())
@@ -332,13 +335,13 @@
                             }
                             else
                             {
-                                <tr><td colspan="2" class="statistics-empty">No data available</td></tr>
+                                <tr><td colspan="2" class="statistics-empty">@Localizer["NoDataAvailable"]</td></tr>
                             }
                         </table>
                     </div>
                 </div>
                 <div class="statistics-card">
-                    <h4 class="statistics-card-title">Cartridge</h4>
+                    <h4 class="statistics-card-title">@Localizer["Cartridge"]</h4>
                     <div class="statistics-table-wrapper">
                         <table class="statistics-table">
                             @if (Model.Cartridge != null && Model.Cartridge.Any())
@@ -353,13 +356,13 @@
                             }
                             else
                             {
-                                <tr><td colspan="2" class="statistics-empty">No data available</td></tr>
+                                <tr><td colspan="2" class="statistics-empty">@Localizer["NoDataAvailable"]</td></tr>
                             }
                         </table>
                     </div>
                 </div>
                 <div class="statistics-card">
-                    <h4 class="statistics-card-title">Player</h4>
+                    <h4 class="statistics-card-title">@Localizer["Player"]</h4>
                     <div class="statistics-table-wrapper">
                         <table class="statistics-table">
                             @if (Model.Player != null && Model.Player.Any())
@@ -374,13 +377,13 @@
                             }
                             else
                             {
-                                <tr><td colspan="2" class="statistics-empty">No data available</td></tr>
+                                <tr><td colspan="2" class="statistics-empty">@Localizer["NoDataAvailable"]</td></tr>
                             }
                         </table>
                     </div>
                 </div>
                 <div class="statistics-card">
-                    <h4 class="statistics-card-title">Wire</h4>
+                    <h4 class="statistics-card-title">@Localizer["Wire"]</h4>
                     <div class="statistics-table-wrapper">
                         <table class="statistics-table">
                             @if (Model.Wire != null && Model.Wire.Any())
@@ -395,7 +398,7 @@
                             }
                             else
                             {
-                                <tr><td colspan="2" class="statistics-empty">No data available</td></tr>
+                                <tr><td colspan="2" class="statistics-empty">@Localizer["NoDataAvailable"]</td></tr>
                             }
                         </table>
                     </div>

@@ -13,12 +13,12 @@ public static class SeedData
         var services = scope.ServiceProvider;
         var configuration = services.GetRequiredService<IConfiguration>();
 
+        var ctx = services.GetRequiredService<Context>();
+        await ctx.Database.MigrateAsync();
+
         await SeedRolesAsync(services);
         await SeedAdminUserAsync(services, configuration);
 
-        var ctx = services.GetRequiredService<Context>();
-        await ctx.Database.MigrateAsync();
-        
         var env = services.GetRequiredService<IWebHostEnvironment>();
         
         if (env.IsDevelopment())

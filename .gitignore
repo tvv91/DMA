@@ -21,6 +21,9 @@ mono_crash.*
 [Dd]ebugPublic/
 [Rr]elease/
 [Rr]eleases/
+# Album feature source files are not Release build artifacts.
+!/Web/Features/Albums/Releases/
+!/Web/Features/Albums/Releases/**
 x64/
 x86/
 [Ww][Ii][Nn]32/

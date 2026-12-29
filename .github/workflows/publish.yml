@@ -15,6 +15,13 @@ jobs:
       - name: Install dependencies
         run: dotnet restore
 
+      - name: Install LibMan CLI
+        run: dotnet tool install --global Microsoft.Web.LibraryManager.Cli --version 3.0.114
+
+      - name: Restore client libraries
+        run: libman restore
+        working-directory: Web
+
       - name: Build
         run: dotnet build --configuration Release --no-restore
 

@@ -49,8 +49,8 @@ public static class SeedData
 
     private static async Task SeedAdminUserAsync(IServiceProvider services, IConfiguration configuration)
     {
-        var adminEmail = configuration["Identity:AdminEmail"];
-        var adminPassword = configuration["Identity:AdminPassword"];
+        var adminEmail = configuration["ADMIN_EMAIL"];
+        var adminPassword = configuration["ADMIN_PASSWORD"];
 
         if (string.IsNullOrWhiteSpace(adminEmail) || string.IsNullOrWhiteSpace(adminPassword))
             return;

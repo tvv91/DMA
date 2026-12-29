@@ -12,6 +12,7 @@ using Web.Infrastructure.Cleanup;
 using Web.Infrastructure.Security;
 using Web.Hubs;
 using Web.Authorization;
+using Microsoft.Data.SqlClient;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
@@ -28,9 +29,18 @@ builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<IAdminAuthorization, AdminAuthorization>();
 builder.Services.AddMediatR(config => config.RegisterServicesFromAssembly(typeof(Program).Assembly));
 builder.Services.AddSingleton(TimeProvider.System);
+
+var connectionString = new SqlConnectionStringBuilder
+{
+    DataSource = builder.Configuration["DB_SERVER"],
+    InitialCatalog = builder.Configuration["DB_NAME"],
+    UserID = builder.Configuration["DB_USER"],
+    Password = builder.Configuration["DB_PASSWORD"],
+    TrustServerCertificate = true
+}.ConnectionString;
+
 builder.Services.AddDbContext<Context>(opts =>
 {
-    var connectionString = builder.Configuration["ConnectionStrings:DbConnectionDev"];
     opts.UseSqlServer(connectionString, sqlServerOptionsAction =>
     {
         sqlServerOptionsAction.EnableRetryOnFailure(maxRetryCount: 5, maxRetryDelay: TimeSpan.FromSeconds(30), errorNumbersToAdd: null);
